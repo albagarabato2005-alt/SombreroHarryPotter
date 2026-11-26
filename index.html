@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sombrero Seleccionador</title>
+<style>
+    body { font-family: 'Georgia', serif; background-color: #111; color: #d3a625; padding: 20px; }
+    .container { max-width: 600px; margin: auto; background: #222; padding: 30px; border-radius: 12px; border: 2px solid #d3a625; box-shadow: 0 0 20px rgba(211, 166, 37, 0.2); }
+    h2 { text-align: center; border-bottom: 1px solid #d3a625; padding-bottom: 10px; }
+    .info-text { font-size: 14px; color: #aaa; text-align: center; margin-bottom: 20px; }
+    .slider-group { margin-bottom: 15px; }
+    .question-group { margin-bottom: 20px; background: #2a2a2a; padding: 15px; border-radius: 8px; }
+    label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 15px; color: #fff;}
+    input[type=range] { width: 100%; accent-color: #d3a625; }
+    .val-display { float: right; color: #d3a625; }
+    select { width: 100%; padding: 10px; background: #333; color: white; border: 1px solid #555; border-radius: 5px; font-family: 'Georgia', serif; font-size: 14px; }
+    button { width: 100%; padding: 15px; background: #d3a625; color: #111; border: none; font-size: 18px; font-weight: bold; cursor: pointer; border-radius: 5px; margin-top: 20px; transition: 0.3s; }
+    button:hover { background: #f0c75e; box-shadow: 0 0 10px #f0c75e; }
+    #resultado { margin-top: 25px; text-align: center; font-size: 32px; font-weight: bold; min-height: 40px;}
+    .Gryffindor { color: #ae0001; text-shadow: 2px 2px 4px #000; }
+    .Slytherin { color: #2a623d; text-shadow: 2px 2px 4px #000; }
+    .Ravenclaw { color: #222f5b; text-shadow: 2px 2px 4px #946b2d; }
+    .Hufflepuff { color: #ecb939; text-shadow: 2px 2px 4px #000; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>El Sombrero Seleccionador</h2>
+    <p class="info-text">Distribuye un máximo de <b>200 puntos</b> entre tus rasgos. <br>Puntos restantes: <span id="puntos-restantes" style="color: #fff; font-weight: bold; font-size: 18px;">200</span></p>
+
+    <!-- Sliders -->
+    <div class="slider-group"><label>Valentía <span class="val-display" id="val_v">0</span></label><input type="range" id="valentia" min="0" max="100" value="0" oninput="controlarSliders(this)"></div>
+    <div class="slider-group"><label>Ambición <span class="val-display" id="val_a">0</span></label><input type="range" id="ambicion" min="0" max="100" value="0" oninput="controlarSliders(this)"></div>
+    <div class="slider-group"><label>Inteligencia <span class="val-display" id="val_i">0</span></label><input type="range" id="inteligencia" min="0" max="100" value="0" oninput="controlarSliders(this)"></div>
+    <div class="slider-group"><label>Lealtad <span class="val-display" id="val_l">0</span></label><input type="range" id="lealtad" min="0" max="100" value="0" oninput="controlarSliders(this)"></div>
+
+    <h3 style="text-align: center; margin-top: 30px;">Escenarios Mágicos</h3>
+
+    <!-- Preguntas -->
+    <div class="question-group"><label>1. Te encuentras un troll de la montaña...</label><select id="q1"><option value="1">Lo ataco de frente, no le tengo miedo.</option><option value="2">Uso el entorno y un hechizo complejo.</option><option value="3">Hago ruido para distraerlo.</option><option value="4">Me escondo en las sombras.</option></select></div>
+    <div class="question-group"><label>2. Mañana es el examen de Pociones...</label><select id="q2"><option value="1">Confío en mi instinto.</option><option value="2">Llevo semanas estudiando.</option><option value="3">Me reúno con mis compañeros.</option><option value="4">Busco ver las respuestas antes.</option></select></div>
+    <div class="question-group"><label>3. Alguien deja caer galeones de oro...</label><select id="q3"><option value="1">Corro tras la persona.</option><option value="2">Se lo entrego a un profesor.</option><option value="3">Pregunto a los que están cerca.</option><option value="4">Me lo guardo.</option></select></div>
+    <div class="question-group"><label>4. ¿Qué mascota elegirías?</label><select id="q4"><option value="1">Búho</option><option value="2">Gato</option><option value="3">Sapo</option><option value="4">Serpiente</option></select></div>
+    <div class="question-group"><label>5. ¿Qué objeto mágico examinarías?</label><select id="q5"><option value="1">Espada de plata.</option><option value="2">Pergamino antiguo.</option><option value="3">Cáliz de oro.</option><option value="4">Anillo negro.</option></select></div>
+
+    <button onclick="enviarDatos()">¡Que decida el Sombrero!</button>
+    <div id="resultado"></div>
+</div>
+
+<script>
+function controlarSliders(inputCambiado) {
+    let v = parseInt(document.getElementById('valentia').value);
+    let a = parseInt(document.getElementById('ambicion').value);
+    let i = parseInt(document.getElementById('inteligencia').value);
+    let l = parseInt(document.getElementById('lealtad').value);
+
+    let total = v + a + i + l;
+    if (total > 200) {
+        let exceso = total - 200;
+        inputCambiado.value = parseInt(inputCambiado.value) - exceso;
+        v = parseInt(document.getElementById('valentia').value);
+        a = parseInt(document.getElementById('ambicion').value);
+        i = parseInt(document.getElementById('inteligencia').value);
+        l = parseInt(document.getElementById('lealtad').value);
+        total = 200;
+    }
+
+    document.getElementById('val_v').innerText = v;
+    document.getElementById('val_a').innerText = a;
+    document.getElementById('val_i').innerText = i;
+    document.getElementById('val_l').innerText = l;
+    document.getElementById('puntos-restantes').innerText = 200 - total;
+}
+
+async function enviarDatos() {
+    let datos = {
+        v: document.getElementById('valentia').value,
+        a: document.getElementById('ambicion').value,
+        i: document.getElementById('inteligencia').value,
+        l: document.getElementById('lealtad').value,
+        q1: document.getElementById('q1').value,
+        q2: document.getElementById('q2').value,
+        q3: document.getElementById('q3').value,
+        q4: document.getElementById('q4').value,
+        q5: document.getElementById('q5').value
+    };
+
+    let divResultado = document.getElementById('resultado');
+    divResultado.innerHTML = "<span style='color: #aaa; font-size: 20px;'>Hmm... Difícil... Muy difícil...</span>";
+
+    const tree = {"left": [1, 2, 3, -1, 5, 6, -1, 8, -1, -1, -1, -1, 13, -1, -1], "right": [12, 11, 4, -1, 10, 7, -1, 9, -1, -1, -1, -1, 14, -1, -1], "feature": [0, 3, 1, -2, 2, 2, -2, 7, -2, -2, -2, -2, 3, -2, -2], "threshold": [59.5, 59.0, 59.5, -2.0, 70.0, 59.5, -2.0, 2.5, -2.0, -2.0, -2.0, -2.0, 68.5, -2.0, -2.0], "prediction": ["Gryffindor", "Ravenclaw", "Ravenclaw", "Ravenclaw", "Slytherin", "Slytherin", "Slytherin", "Slytherin", "Ravenclaw", "Slytherin", "Ravenclaw", "Hufflepuff", "Gryffindor", "Gryffindor", "Hufflepuff"]};
+    const values = ['v','a','i','l','q1','q2','q3','q4','q5'].map(k => Number(datos[k]));
+    let node = 0;
+    while (tree.left[node] !== -1) {
+        node = values[tree.feature[node]] <= tree.threshold[node] ? tree.left[node] : tree.right[node];
+    }
+    const casa = tree.prediction[node];
+
+    setTimeout(() => {
+        divResultado.innerHTML = `¡<span class="${casa}">${casa.toUpperCase()}</span>!`;
+    }, 1000);
+}
+</script>
+</body>
+</html>
